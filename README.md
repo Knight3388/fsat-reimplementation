@@ -393,6 +393,19 @@ so the same F-SAT objective can be applied to a detector other than RawNet3.
 
 ---
 
+## How this was built
+
+The code in this repository was written with an AI coding assistant (Claude Code), which is why it appears as co-author on the commits.
+
+The following are my own work and my own responsibility:
+
+- choosing the paper and deciding what to reimplement and what to leave out of scope
+- the experimental design, including the paired-seed comparison used to test the band-selective claim
+- running the experiments on the cluster and checking the outputs
+- the conclusions in `RESULTS.md`, including the finding that F-SAT and time-domain adversarial training are statistically indistinguishable over 5 paired seeds
+
+Every departure from the paper is listed in "Where this departs from the paper, and why". If you find an error, please open an issue.
+
 ## Layout
 
 ```
