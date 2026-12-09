@@ -25,3 +25,6 @@ results*.json
 
 # Local-only working notes: drafts, correspondence, scratch.
 _local/
+
+# AI coding-assistant settings: local tool configuration, not part of the project.
+CLAUDE.md
