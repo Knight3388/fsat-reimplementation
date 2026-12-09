@@ -53,9 +53,10 @@ def baseline(root: Path, seed: int):
 
 def variant(root: Path, tag: str, seed: int, sibling: Path | None):
     r = summarise(root / "runs_tuning" / f"{tag}_s{seed}" / "report.json")
-    if r or sibling is None:
+    if r or sibling is None or seed != 1000:
         return r
-    # Seed 1000 of each variant was run first in the sibling ablation tree.
+    # Only seed 1000 of each variant was run in the sibling ablation tree, so the
+    # fallback must not hand that one run back for any other seed.
     for sweep in ("band_sweep", "gamma_sweep"):
         r = summarise(sibling / "runs" / sweep / tag / "report.json")
         if r:

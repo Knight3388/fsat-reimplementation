@@ -63,9 +63,9 @@ def main(argv=None) -> int:
         c = d["clean"]
         corrupt = avg_of(d.get("corruptions", {}))
         # Attacked = mean average-accuracy across every band and domain probe,
-        # excluding the untouched 'clean' reference the sweep includes.
+        # excluding the untouched 'no_attack' reference the sweep includes.
         att = {k: v for k, v in {**d.get("attack_domains", {}), **d.get("attack_bands", {})}.items()
-               if "clean" not in k.lower()}
+               if "no_attack" not in k}
         attacked = avg_of(att)
         print(f"{label:<12} {pct(c['eer']):>7} {pct(c['real_accuracy']):>7} "
               f"{pct(c['fake_accuracy']):>7} {pct(c['average_accuracy']):>7} "

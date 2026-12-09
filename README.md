@@ -8,9 +8,11 @@
 > arXiv:2411.00121v1 (ICLR 2025).
 
 > [!IMPORTANT]
-> **Not affiliated with the paper's authors.** They released no code, no
-> dataset, and no reproducibility statement, so nothing here is verified
-> against a reference implementation. The method is theirs; the bugs are ours.
+> **Not affiliated with the paper's authors.** The code here was written
+> from the paper text. The authors' own code was found later, in the ICLR
+> supplementary archive, and was used to set the hyperparameters of the final
+> runs (see [RESULTS.md](RESULTS.md)). Their dataset was never released. The
+> method is theirs; the bugs are ours.
 >
 > **A full replication of the paper is impossible for anyone.** Its headline
 > numbers are measured on DeepFakeVox-HQ, a 1.3 M-sample corpus that was never
@@ -21,8 +23,7 @@
 > corpus the paper also evaluates on.
 >
 > **Results are in [RESULTS.md](RESULTS.md).** Short version: the
-> implementation replicates (clean gain +8.07 pp vs the paper's claimed +7.7),
-> but the central claim — that band-selective 4-8 kHz adversarial training beats
+> central claim — that band-selective 4-8 kHz adversarial training beats
 > isotropic adversarial training — does not transfer to ASVspoof2019, under any
 > of the three defensible readings of the paper's attack budget, across 5 paired
 > seeds. That is a statement about transfer to a public benchmark, **not** a
@@ -349,7 +350,7 @@ per-attack breakdowns stay possible later.
 
 ```bash
 uv run fsat-train \
-  --train-manifest train.tsv --val-manifest test.tsv \
+  --train-manifest train.tsv --val-manifest dev.tsv \
   --randaug --adversary fsat \
   --balanced-sampler --save-best \
   --epochs 50 --batch-size 32 --device cuda \

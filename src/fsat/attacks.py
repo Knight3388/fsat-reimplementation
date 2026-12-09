@@ -195,7 +195,8 @@ class FrequencySelectiveAttack(_PGDBase):
         with torch.no_grad():
             magnitude, _ = self.stft.analyze(x)
             mask = self._mask(x).to(magnitude.dtype)
-            in_band = (magnitude * mask).sum(dim=(1, 2)) / mask.sum().clamp_min(1.0)
+            in_band_cells = (mask.sum() * magnitude.size(-1)).clamp_min(1.0)
+            in_band = (magnitude * mask).sum(dim=(1, 2)) / in_band_cells
             scale = in_band.clamp_min(1e-8).view(-1, 1, 1)
         return self.config.epsilon * scale, self.config.alpha * scale
 

@@ -23,10 +23,32 @@ def test_eer_is_zero_for_perfect_separation():
     assert compute_eer(scores, labels) == pytest.approx(0.0, abs=1e-6)
 
 
-def test_eer_is_half_for_inverted_scores():
+def test_eer_is_one_for_inverted_scores():
     scores = np.array([0.9, 0.8, 0.2, 0.1])
     labels = np.array([REAL, REAL, FAKE, FAKE])
     assert compute_eer(scores, labels) == pytest.approx(1.0, abs=1e-6)
+
+
+def test_eer_is_half_when_all_scores_are_tied():
+    """Identical scores carry no information, whatever order the labels come in."""
+    scores = np.ones(4, dtype=np.float32)
+    assert compute_eer(scores, np.array([FAKE, FAKE, REAL, REAL])) == pytest.approx(0.5)
+    assert compute_eer(scores, np.array([REAL, REAL, FAKE, FAKE])) == pytest.approx(0.5)
+
+
+def test_eer_does_not_depend_on_input_order_with_ties():
+    scores = np.array([0.2, 0.5, 0.5, 0.5, 0.5, 0.9])
+    labels = np.array([REAL, FAKE, REAL, REAL, FAKE, FAKE])
+    flipped = slice(None, None, -1)
+    assert compute_eer(scores, labels) == pytest.approx(compute_eer(scores[flipped], labels[flipped]))
+
+
+def test_eer_on_a_hand_checked_overlap():
+    # One real (0.4) scores above one fake (0.35): a threshold between them
+    # misses 1 of 2 fakes and raises 1 of 2 false alarms.
+    scores = np.array([0.1, 0.4, 0.35, 0.8])
+    labels = np.array([REAL, REAL, FAKE, FAKE])
+    assert compute_eer(scores, labels) == pytest.approx(0.5)
 
 
 def test_eer_is_nan_when_a_class_is_missing():

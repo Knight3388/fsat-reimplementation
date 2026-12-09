@@ -8,7 +8,7 @@ is far tighter.
 Reports mean, sd, a paired t-statistic and a bootstrap CI on the difference,
 plus the seed count that would be needed to resolve the observed effect.
 
-Usage: python scripts/paired_analysis.py [runs_dir] [--seeds 1000 1001 ...]
+Usage: python scripts/paired_analysis.py [runs_dir]
 """
 
 from __future__ import annotations

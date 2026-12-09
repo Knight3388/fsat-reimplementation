@@ -31,6 +31,26 @@
 
 ---
 
+## Known issues found in a later code review
+
+These affect how the numbers below should be read. None has been re-run yet.
+
+- **RandAugment was fixed per file.** The data loader seeded each file's crop
+  and distortion from the run seed and the file index only, so a file received
+  the same augmentation in every epoch. Every "+RandAug" row was trained this
+  way. Both arms of each paired comparison share the flaw.
+- **The magnitude clamp was on in every run**, including the runs that use the
+  authors' settings. Their code does not clamp.
+- **"Attacked" is not like-for-like across the band sweep.** The magnitude and
+  phase probes use each run's own training band, so wide-band variants face
+  wider attacks.
+- **The confidence intervals are percentile bootstrap on 5 differences**, which
+  is too narrow at this sample size. Treat "excludes zero" calls near the edge
+  as unresolved. The null headline is unaffected, since wider intervals only
+  strengthen a null.
+
+---
+
 ## Master table — every configuration against the paper's own
 
 Reference row is F-SAT exactly as the paper specifies it: 4-8 kHz band, γ=0.1,

@@ -80,6 +80,12 @@ def compute_eer(scores: np.ndarray, labels: np.ndarray, positive: int = FAKE) ->
     misses = np.concatenate([[0.0], np.cumsum(sorted_labels)]) / n_pos
     false_alarms = np.concatenate([[float(n_neg)], n_neg - np.cumsum(1 - sorted_labels)]) / n_neg
 
+    # A threshold can only sit between two different scores. Cutting inside a run
+    # of tied scores would make the result depend on the order of the input.
+    sorted_scores = scores[order]
+    cuts = np.concatenate([[True], sorted_scores[1:] != sorted_scores[:-1], [True]])
+    misses, false_alarms = misses[cuts], false_alarms[cuts]
+
     idx = np.nanargmin(np.abs(misses - false_alarms))
     return float((misses[idx] + false_alarms[idx]) / 2.0)
 

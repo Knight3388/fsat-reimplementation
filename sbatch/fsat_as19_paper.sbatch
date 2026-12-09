@@ -25,6 +25,7 @@
 #                        epsilon 5e-4, pgd-alpha 1e-4, attack_iters 2,
 #                        aug_num 1, aug_prob 1.0, max_frames 600
 #   frequency_attack.py  n_fft 1024, hop 512, Hann, no magnitude clamp
+#                        (this repo always clamps: README, departure 2)
 #   eval_pgd.py          eval eps 5e-4, alpha 1e-4, restarts 5, iters 10
 #   train_*.py:35        fine-tunes a pretrained RawNet3 `model.pt`
 #

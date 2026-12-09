@@ -154,3 +154,16 @@ def test_phase_attack_preserves_magnitude(tiny_detector, batch, stft, config):
     # total spectral energy must stay close.
     ratio = float(mag_after.pow(2).sum() / mag_before.pow(2).sum())
     assert 0.9 < ratio < 1.1
+
+
+def test_relative_epsilon_does_not_grow_with_clip_length(stft):
+    """The relative budget is a mean magnitude, so a longer clip must not get a larger one."""
+    torch.manual_seed(0)
+    x = torch.randn(2, SR) * 0.1
+    attack = FrequencySelectiveAttack(
+        stft, 4000, 8000, AttackConfig(epsilon=0.05, alpha=0.02, epsilon_mode="relative")
+    )
+    eps_short, _ = attack._budget(x)
+    eps_long, _ = attack._budget(x.repeat(1, 2))
+    assert eps_long.flatten().tolist() == pytest.approx(eps_short.flatten().tolist(), rel=0.1)
+
